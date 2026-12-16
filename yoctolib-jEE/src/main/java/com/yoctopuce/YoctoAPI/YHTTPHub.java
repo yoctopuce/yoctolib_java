@@ -1,5 +1,5 @@
 /*********************************************************************
- * $Id: YHTTPHub.java version 2.1.16695 (build 76695) $
+ * $Id: YHTTPHub.java version 2.1.17561 (build 77561) $
  *
  * Internal YHTTPHUB object
  *
@@ -280,8 +280,8 @@ public class YHTTPHub extends YGenericHub
         } else {
             if (this._usePureHTTP) {
                 // For VirtualHub-4web we use the first entry available regardless of the protocol and the port set
-                // by the user. In this scenario info.json has the most accurate value. Note: redirection from http to
-                // https has already done by the http redirect mechanism during the download of info.json
+                // by the user. In this scenario, info.json has the most accurate value. Note: redirection from http to
+                // https has already been done by the http redirect mechanism during the download of info.json
                 // Note 2 : Websocket are not supported by VirtualHub-4web
                 if (cur_proto.equals("ws") || cur_proto.equals("wss")) {
                     throw new YAPI_Exception(YAPI.NOT_SUPPORTED, "Websocket protocol is not supported by VirtualHub-4web.");
@@ -298,6 +298,8 @@ public class YHTTPHub extends YGenericHub
             } else {
                 int best_port = 0;
                 String best_proto = "ws";
+                int is_https_efficient = 0;
+                int wss_port = 0;
                 if (this._portInfo.get(0).proto.equals("http") || this._portInfo.get(0).proto.equals("ws")) {
                     _hubMode = HubMode.LEGACY;
                 }
@@ -306,6 +308,13 @@ public class YHTTPHub extends YGenericHub
                     if (_hubMode == HubMode.SECURE && (portInfo.proto.equals("http") || portInfo.proto.equals("ws"))) {
                         _hubMode = HubMode.MIXED;
                     }
+                    if (portInfo.proto.equals("https") && is_https_efficient == 0) {
+                        is_https_efficient = portInfo.port;
+                    }
+                    if (portInfo.proto.equals("wss") && wss_port == 0) {
+                        wss_port = portInfo.port;
+                    }
+
                     if (cur_proto.equals("auto") && best_port == 0) {
                         if (portInfo.proto.startsWith("http") || portInfo.proto.startsWith("ws")) {
                             // handle http, https, ws and wss proto
@@ -320,6 +329,11 @@ public class YHTTPHub extends YGenericHub
                             best_port = portInfo.port;
                         }
                     }
+                }
+                if (cur_proto.equals("https") && is_https_efficient == 0 && wss_port != 0) {
+                    // if no HTTPS proto is listed on the port list use WSS (ex YoctoHubV2)
+                    best_proto = "wss";
+                    best_port = wss_port;
                 }
                 if (best_port != 0) {
                     _yctx._Log(String.format("Hub %s will use %s proto on port %d\n", _URL_params.getHost(),

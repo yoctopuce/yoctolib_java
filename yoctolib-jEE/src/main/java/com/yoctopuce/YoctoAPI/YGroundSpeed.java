@@ -1,6 +1,6 @@
 /*
  *
- *  $Id: YGroundSpeed.java version 2.1.16695 (build 76695) $
+ *  $Id: YGroundSpeed.java version 2.1.17561 (build 77561) $
  *
  *  Implements FindGroundSpeed(), the high-level API for GroundSpeed functions
  *

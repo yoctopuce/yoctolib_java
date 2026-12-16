@@ -1,6 +1,6 @@
 /*
  *
- *  $Id: YPwmOutput.java version 2.1.16695 (build 76695) $
+ *  $Id: YPwmOutput.java version 2.1.17561 (build 77561) $
  *
  *  Implements FindPwmOutput(), the high-level API for PwmOutput functions
  *
@@ -976,7 +976,7 @@ public class YPwmOutput extends YFunction
         if (target < 0.001) {
             target = 0.001;
         }
-        newval = String.format(Locale.US, "%fHz:%d",target,ms_duration);
+        newval = String.format(Locale.US, "%sHz:%d",Double.toString(target),ms_duration);
         return set_pwmTransition(newval);
     }
 
@@ -997,7 +997,7 @@ public class YPwmOutput extends YFunction
     public int phaseMove(double target,int ms_duration) throws YAPI_Exception
     {
         String newval;
-        newval = String.format(Locale.US, "%fps:%d",target,ms_duration);
+        newval = String.format(Locale.US, "%sps:%d",Double.toString(target),ms_duration);
         return set_pwmTransition(newval);
     }
 
@@ -1065,7 +1065,7 @@ public class YPwmOutput extends YFunction
         if (target < 0.001) {
             target = 0.001;
         }
-        newval = String.format(Locale.US, "%fHz*%d",target,n_pulses);
+        newval = String.format(Locale.US, "%sHz*%d",Double.toString(target),n_pulses);
         return set_pwmTransition(newval);
     }
 

@@ -1,3 +1,5 @@
-Java v2.1.16695
+Java v2.1.17561
 
-- Fix Unix TCP support (broken in previous build)
+- Add function to update TLS certificate on VirtualHub-V2
+- Fix float and double formatting
+- Fix missing "WPA:" prefix in YWireless::joinNetwork method

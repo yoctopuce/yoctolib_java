@@ -1,6 +1,6 @@
 /*
  *
- *  $Id: YSoundSpectrum.java version 2.1.16695 (build 76695) $
+ *  $Id: YSoundSpectrum.java version 2.1.17561 (build 77561) $
  *
  *  Implements FindSoundSpectrum(), the high-level API for SoundSpectrum functions
  *

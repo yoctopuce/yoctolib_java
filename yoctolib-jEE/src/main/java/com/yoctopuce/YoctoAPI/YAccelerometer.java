@@ -1,6 +1,6 @@
 /*
  *
- *  $Id: YAccelerometer.java version 2.1.16695 (build 76695) $
+ *  $Id: YAccelerometer.java version 2.1.17561 (build 77561) $
  *
  *  Implements FindAccelerometer(), the high-level API for Accelerometer functions
  *

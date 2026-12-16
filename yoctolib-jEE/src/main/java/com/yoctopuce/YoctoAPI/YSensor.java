@@ -1,6 +1,6 @@
 /*********************************************************************
  *
- * $Id: YSensor.java version 2.1.16695 (build 76695) $
+ * $Id: YSensor.java version 2.1.17561 (build 77561) $
  *
  * Implements yFindSensor(), the high-level API for Sensor functions
  *
@@ -1448,7 +1448,7 @@ public class YSensor extends YFunction
         res = String.format(Locale.US, "%d",YAPI.YOCTO_CALIB_TYPE_OFS);
         idx = 0;
         while (idx < npt) {
-            res = String.format(Locale.US, "%s,%f,%f",res,rawValues.get(idx).doubleValue(),refValues.get(idx).doubleValue());
+            res = String.format(Locale.US, "%s,%s,%s",res,Double.toString(rawValues.get(idx).doubleValue()),Double.toString(refValues.get(idx).doubleValue()));
             idx = idx + 1;
         }
         return res;

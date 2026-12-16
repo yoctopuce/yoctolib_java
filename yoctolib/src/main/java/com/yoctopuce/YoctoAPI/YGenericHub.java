@@ -1,5 +1,5 @@
 /*********************************************************************
- * $Id: YGenericHub.java version 2.1.16695 (build 76695) $
+ * $Id: YGenericHub.java version 2.1.17561 (build 77561) $
  *
  * Internal YGenericHub object
  *
@@ -707,11 +707,7 @@ abstract class YGenericHub
             _port = port;
             _user = http_params_org._user;
             _pass = http_params_org._pass;
-            if (!http_params_org.getProto().equals("http") && !http_params_org.getProto().equals("https")) {
-                _proto = proto;
-            } else {
-                _proto = http_params_org.getProto();
-            }
+            _proto = proto;
             _subDomain = http_params_org._subDomain;
         }
 

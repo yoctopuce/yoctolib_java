@@ -1,6 +1,6 @@
 /*********************************************************************
  *
- * $Id: YWireless.java version 2.1.16695 (build 76695) $
+ * $Id: YWireless.java version 2.1.17561 (build 77561) $
  *
  * Implements yFindWireless(), the high-level API for Wireless functions
  *
@@ -592,7 +592,27 @@ public class YWireless extends YFunction
      */
     public int joinNetwork(String ssid,String securityKey) throws YAPI_Exception
     {
-        return set_wlanConfig(String.format(Locale.US, "INFRA:%s\\%s",ssid,securityKey));
+        int klen;
+        String typ;
+        String tmp;
+        klen = securityKey.length();
+        if (klen >= 44 && klen <=60) {
+            //obfuscated key
+            return set_wlanConfig(String.format(Locale.US, "INFRA:%s\\%s",ssid,securityKey));
+        } else {
+            typ = "WPA:";
+            if (klen > 4) {
+                tmp = (securityKey).substring(0, 4);
+                if (tmp.equals("WPA:")) {
+                    securityKey = (securityKey).substring(4, 4 + klen);
+                }
+                if (tmp.equals("WEP:")) {
+                    securityKey = (securityKey).substring(4, 4 + klen);
+                    typ = "WEP:";
+                }
+            }
+            return set_wlanConfig(String.format(Locale.US, "INFRA:%s\\%s%s",ssid,typ,securityKey));
+        }
     }
 
     /**

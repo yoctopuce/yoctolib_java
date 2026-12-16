@@ -1,6 +1,6 @@
 /*
  *
- *  $Id: YRfidTagInfo.java version 2.1.16695 (build 76695) $
+ *  $Id: YRfidTagInfo.java version 2.1.17561 (build 77561) $
  *
  *  Implements FindRfidTagInfo(), the high-level API for RfidTagInfo functions
  *

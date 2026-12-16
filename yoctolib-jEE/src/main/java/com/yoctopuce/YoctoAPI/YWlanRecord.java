@@ -1,6 +1,6 @@
 /*********************************************************************
  *
- * $Id: YWlanRecord.java version 2.1.16695 (build 76695) $
+ * $Id: YWlanRecord.java version 2.1.17561 (build 77561) $
  *
  * YWlanRecord Class: Description of a wireless network detected
  *

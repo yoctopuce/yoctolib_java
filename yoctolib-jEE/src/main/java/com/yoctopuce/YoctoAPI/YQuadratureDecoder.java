@@ -1,6 +1,6 @@
 /*
  *
- *  $Id: YQuadratureDecoder.java version 2.1.16695 (build 76695) $
+ *  $Id: YQuadratureDecoder.java version 2.1.17561 (build 77561) $
  *
  *  Implements FindQuadratureDecoder(), the high-level API for QuadratureDecoder functions
  *

@@ -1,5 +1,5 @@
 /*********************************************************************
- * $Id: YAPI.java version 2.1.16695 (build 76695) $
+ * $Id: YAPI.java version 2.1.17561 (build 77561) $
  *
  * High-level programming interface, common to all modules
  *
@@ -60,7 +60,7 @@ public class YAPI
     public static final long INVALID_LONG = -9223372036854775807L;
     public static final int INVALID_UINT = -1;
     public static final String YOCTO_API_VERSION_STR = "2.1";
-    public static final String YOCTO_API_BUILD_STR = "76695";
+    public static final String YOCTO_API_BUILD_STR = "77561";
     public static final int YOCTO_VENDORID = 0x24e0;
     public static final int YOCTO_DEVID_FACTORYBOOT = 1;
     public static final int YOCTO_DEVID_BOOTLOADER = 2;
@@ -375,7 +375,7 @@ public class YAPI
      */
     public static String GetAPIVersion()
     {
-        return "2.1.16695" + YUSBHub.getAPIVersion();
+        return "2.1.17561" + YUSBHub.getAPIVersion();
     }
 
     /**
@@ -933,7 +933,7 @@ public class YAPI
      * This delay impacts only the YoctoHubs and VirtualHub
      * which are accessible through the network. By default, this delay is of 20000 milliseconds,
      * but depending on your network you may want to change this delay,
-     * gor example if your network infrastructure is based on a GSM connection.
+     * for example if your network infrastructure is based on a GSM connection.
      *
      * @param networkMsTimeout : the network connection delay in milliseconds.
      *

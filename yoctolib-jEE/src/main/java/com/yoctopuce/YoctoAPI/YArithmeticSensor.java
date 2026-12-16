@@ -1,6 +1,6 @@
 /*
  *
- *  $Id: YArithmeticSensor.java version 2.1.16695 (build 76695) $
+ *  $Id: YArithmeticSensor.java version 2.1.17561 (build 77561) $
  *
  *  Implements FindArithmeticSensor(), the high-level API for ArithmeticSensor functions
  *
@@ -483,7 +483,7 @@ public class YArithmeticSensor extends YSensor
         while (idx < siz) {
             inputVal = inputValues.get(idx).doubleValue();
             outputVal = outputValues.get(idx).doubleValue();
-            defstr = String.format(Locale.US, "%s%f:%f\n",defstr,inputVal,outputVal);
+            defstr = String.format(Locale.US, "%s%s:%s\n",defstr,Double.toString(inputVal),Double.toString(outputVal));
             idx = idx + 1;
         }
         fname = String.format(Locale.US, "userMap%s.txt",name);

@@ -1,6 +1,6 @@
 /*
  *
- *  $Id: YSpiPort.java version 2.1.16695 (build 76695) $
+ *  $Id: YSpiPort.java version 2.1.17561 (build 77561) $
  *
  *  Implements FindSpiPort(), the high-level API for SpiPort functions
  *
