@@ -1,6 +1,6 @@
 /*
  *
- *  $Id: YRfidOptions.java version 2.1.17561 (build 77561) $
+ *  $Id: YRfidOptions.java version 2.1.17590 (build 77590) $
  *
  *  Implements FindRfidOptions(), the high-level API for RfidOptions functions
  *

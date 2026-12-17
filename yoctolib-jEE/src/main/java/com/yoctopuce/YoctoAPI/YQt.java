@@ -1,6 +1,6 @@
 /*********************************************************************
  *
- * $Id: YQt.java version 2.1.17561 (build 77561) $
+ * $Id: YQt.java version 2.1.17590 (build 77590) $
  *
  * Implements yFindQt(), the high-level API for Qt functions
  *

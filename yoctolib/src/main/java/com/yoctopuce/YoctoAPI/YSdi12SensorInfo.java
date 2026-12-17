@@ -1,6 +1,6 @@
 /*
  *
- *  $Id: YSdi12SensorInfo.java version 2.1.17561 (build 77561) $
+ *  $Id: YSdi12SensorInfo.java version 2.1.17590 (build 77590) $
  *
  *  Implements FindSdi12SensorInfo(), the high-level API for Sdi12SensorInfo functions
  *

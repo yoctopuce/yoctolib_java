@@ -1,5 +1,5 @@
 /*********************************************************************
- * $Id: YGyro.java version 2.1.17561 (build 77561) $
+ * $Id: YGyro.java version 2.1.17590 (build 77590) $
  *
  * Implements yFindGyro(), the high-level API for Gyro functions
  *

@@ -1,5 +1,5 @@
 /*********************************************************************
- * $Id: yHTTPRequest.java version 2.1.17561 (build 77561) $
+ * $Id: yHTTPRequest.java version 2.1.17590 (build 77590) $
  *
  * internal yHTTPRequest object
  *

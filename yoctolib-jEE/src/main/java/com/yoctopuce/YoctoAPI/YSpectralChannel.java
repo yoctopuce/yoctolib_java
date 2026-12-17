@@ -1,6 +1,6 @@
 /*
  *
- *  $Id: YSpectralChannel.java version 2.1.17561 (build 77561) $
+ *  $Id: YSpectralChannel.java version 2.1.17590 (build 77590) $
  *
  *  Implements FindSpectralChannel(), the high-level API for SpectralChannel functions
  *

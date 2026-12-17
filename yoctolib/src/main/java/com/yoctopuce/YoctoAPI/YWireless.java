@@ -1,6 +1,6 @@
 /*********************************************************************
  *
- * $Id: YWireless.java version 2.1.17561 (build 77561) $
+ * $Id: YWireless.java version 2.1.17590 (build 77590) $
  *
  * Implements yFindWireless(), the high-level API for Wireless functions
  *

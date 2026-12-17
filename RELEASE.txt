@@ -1,5 +1,3 @@
-Java v2.1.17561
+Java v2.1.17590
 
-- Add function to update TLS certificate on VirtualHub-V2
-- Fix float and double formatting
-- Fix missing "WPA:" prefix in YWireless::joinNetwork method
+- Fix maven central release

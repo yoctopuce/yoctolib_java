@@ -1,6 +1,6 @@
 /*********************************************************************
  *
- * $Id: YDataStream.java version 2.1.17561 (build 77561) $
+ * $Id: YDataStream.java version 2.1.17590 (build 77590) $
  *
  * YDataStream Class: Sequence of measured data, stored by the data logger
  *
