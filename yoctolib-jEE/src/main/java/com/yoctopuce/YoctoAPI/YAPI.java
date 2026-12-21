@@ -1,5 +1,5 @@
 /*********************************************************************
- * $Id: YAPI.java version 2.1.17590 (build 77590) $
+ * $Id: YAPI.java version 2.1.17679 (build 77679) $
  *
  * High-level programming interface, common to all modules
  *
@@ -60,7 +60,7 @@ public class YAPI
     public static final long INVALID_LONG = -9223372036854775807L;
     public static final int INVALID_UINT = -1;
     public static final String YOCTO_API_VERSION_STR = "2.1";
-    public static final String YOCTO_API_BUILD_STR = "77590";
+    public static final String YOCTO_API_BUILD_STR = "77679";
     public static final int YOCTO_VENDORID = 0x24e0;
     public static final int YOCTO_DEVID_FACTORYBOOT = 1;
     public static final int YOCTO_DEVID_BOOTLOADER = 2;
@@ -375,7 +375,7 @@ public class YAPI
      */
     public static String GetAPIVersion()
     {
-        return "2.1.17590" + YUSBHub.getAPIVersion();
+        return "2.1.17679" + YUSBHub.getAPIVersion();
     }
 
     /**
@@ -482,7 +482,7 @@ public class YAPI
      * If access control has been activated on the hub, virtual or not, you want to
      * reach, the URL parameter should look like:
      *
-     * http://username:password@address:port
+     * username:password@address:port
      *
      * You can call <i>RegisterHub</i> several times to connect to several machines. On
      * the other hand, it is useless and even counterproductive to call <i>RegisterHub</i>

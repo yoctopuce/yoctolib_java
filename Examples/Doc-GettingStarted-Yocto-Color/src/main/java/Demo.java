@@ -1,6 +1,6 @@
 /*
  *
- *  $Id: Demo.java 66320 2025-05-07 06:52:50Z seb $
+ *  $Id: Demo.java 77660 2026-12-18 10:49:35Z seb $
  *
  *  An example that shows how to use a  Yocto-Color
  *
@@ -18,7 +18,8 @@ public class Demo {
 
     public static void main(String[] args)  {
         try {
-            // setup the API to use local VirtualHub
+            // Access local USB devices through VirtualHub, which must be running on this machine.
+            // If a password is set in VirtualHub, use "username:password@127.0.0.1" instead.
             YAPI.RegisterHub("127.0.0.1");
         } catch (YAPI_Exception ex) {
             System.out.println("Cannot contact VirtualHub on 127.0.0.1 (" + ex.getLocalizedMessage() + ")");

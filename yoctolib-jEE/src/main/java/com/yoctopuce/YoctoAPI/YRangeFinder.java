@@ -1,6 +1,6 @@
 /*
  *
- *  $Id: YRangeFinder.java version 2.1.17590 (build 77590) $
+ *  $Id: YRangeFinder.java version 2.1.17679 (build 77679) $
  *
  *  Implements FindRangeFinder(), the high-level API for RangeFinder functions
  *

@@ -1,6 +1,6 @@
 /*********************************************************************
  *
- * $Id: YSerialPort.java version 2.1.17590 (build 77590) $
+ * $Id: YSerialPort.java version 2.1.17679 (build 77679) $
  *
  * Implements FindSerialPort(), the high-level API for SerialPort functions
  *

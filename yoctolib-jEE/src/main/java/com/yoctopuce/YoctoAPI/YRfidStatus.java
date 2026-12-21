@@ -1,6 +1,6 @@
 /*
  *
- *  $Id: YRfidStatus.java version 2.1.17590 (build 77590) $
+ *  $Id: YRfidStatus.java version 2.1.17679 (build 77679) $
  *
  *  Implements FindRfidStatus(), the high-level API for RfidStatus functions
  *

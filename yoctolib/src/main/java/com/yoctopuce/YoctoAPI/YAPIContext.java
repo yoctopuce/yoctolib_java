@@ -1585,7 +1585,7 @@ public class YAPIContext
      * If access control has been activated on the hub, virtual or not, you want to
      * reach, the URL parameter should look like:
      *
-     * http://username:password@address:port
+     * username:password@address:port
      *
      * You can call <i>RegisterHub</i> several times to connect to several machines. On
      * the other hand, it is useless and even counterproductive to call <i>RegisterHub</i>

@@ -1,6 +1,6 @@
 /*
  *
- *  $Id: YArithmeticSensor.java version 2.1.17590 (build 77590) $
+ *  $Id: YArithmeticSensor.java version 2.1.17679 (build 77679) $
  *
  *  Implements FindArithmeticSensor(), the high-level API for ArithmeticSensor functions
  *

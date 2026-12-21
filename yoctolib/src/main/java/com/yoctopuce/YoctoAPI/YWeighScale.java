@@ -1,6 +1,6 @@
 /*
  *
- *  $Id: YWeighScale.java version 2.1.17590 (build 77590) $
+ *  $Id: YWeighScale.java version 2.1.17679 (build 77679) $
  *
  *  Implements FindWeighScale(), the high-level API for WeighScale functions
  *

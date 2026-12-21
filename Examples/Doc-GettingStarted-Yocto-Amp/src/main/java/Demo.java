@@ -1,6 +1,6 @@
 /*
  *
- *  $Id: Demo.java 58172 2023-11-30 17:10:23Z martinm $
+ *  $Id: Demo.java 77660 2026-12-18 10:49:35Z seb $
  *
  *  An example that shows how to use a  Yocto-Amp
  *
@@ -16,8 +16,7 @@ import com.yoctopuce.YoctoAPI.*;
 
 public class Demo {
 
-    public static void demo(String ac_hardwareid, String dc_hardwareid)
-    {
+    public static void demo(String ac_hardwareid, String dc_hardwareid) {
 
         // we need to retreive both DC and AC voltage from the device.
         YCurrent sensorDC = YCurrent.FindCurrent(dc_hardwareid);
@@ -36,10 +35,10 @@ public class Demo {
         }
     }
 
-    public static void main(String[] args)
-    {
+    public static void main(String[] args) {
         try {
-            // setup the API to use local VirtualHub
+            // Access local USB devices through VirtualHub, which must be running on this machine.
+            // If a password is set in VirtualHub, use "username:password@127.0.0.1" instead.
             YAPI.RegisterHub("127.0.0.1");
         } catch (YAPI_Exception ex) {
             System.out.println("Cannot contact VirtualHub on 127.0.0.1 (" + ex.getLocalizedMessage() + ")");

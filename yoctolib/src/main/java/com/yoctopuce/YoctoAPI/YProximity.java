@@ -1,6 +1,6 @@
 /*
  *
- *  $Id: YProximity.java version 2.1.17590 (build 77590) $
+ *  $Id: YProximity.java version 2.1.17679 (build 77679) $
  *
  *  Implements FindProximity(), the high-level API for Proximity functions
  *

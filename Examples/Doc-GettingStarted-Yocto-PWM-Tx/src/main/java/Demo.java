@@ -1,6 +1,6 @@
 /*
  *
- *  $Id: Demo.java 58172 2023-11-30 17:10:23Z martinm $
+ *  $Id: Demo.java 77660 2026-12-18 10:49:35Z seb $
  *
  *  An example that shows how to use a  Yocto-PWM-Tx
  *
@@ -30,7 +30,8 @@ public class Demo {
 
     public static void main(String[] args)   {
         try {
-            // setup the API to use local VirtualHub
+            // Access local USB devices through VirtualHub, which must be running on this machine.
+            // If a password is set in VirtualHub, use "username:password@127.0.0.1" instead.
             YAPI.RegisterHub("127.0.0.1");
         } catch (YAPI_Exception ex) {
             System.out.println("Cannot contact VirtualHub on 127.0.0.1 (" + ex.getLocalizedMessage() + ")");
@@ -42,7 +43,7 @@ public class Demo {
         String target = args[0].toUpperCase();
         int frequency = Integer.valueOf(args[1]);
         double dutyCycle = Double.valueOf(args[2]);
-  
+
         if (target.equals("ANY")) {
             YPwmOutput tmp = YPwmOutput.FirstPwmOutput();
             if (tmp == null) {
@@ -56,7 +57,7 @@ public class Demo {
                 System.exit(1);
             }
         }
-    
+
         YPwmOutput pwmoutput1 = YPwmOutput.FindPwmOutput(target + ".pwmOutput1");
         YPwmOutput pwmoutput2 = YPwmOutput.FindPwmOutput(target + ".pwmOutput2");
         try {

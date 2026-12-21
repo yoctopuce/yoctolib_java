@@ -1,6 +1,6 @@
 /*
  *
- *  $Id: Demo.java 75124 2026-07-06 09:15:16Z seb $
+ *  $Id: Demo.java 77660 2026-12-18 10:49:35Z seb $
  *
  *  An example that shows how to use a  Yocto-Display-ePaper
  *
@@ -14,7 +14,7 @@
 
 /*
  *
- *  $Id: Demo.java 75124 2026-07-06 09:15:16Z seb $
+ *  $Id: Demo.java 77660 2026-12-18 10:49:35Z seb $
  *
  *  An example that shows how to use a  Yocto-Display
  *
@@ -33,19 +33,18 @@ import com.yoctopuce.YoctoAPI.*;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
-public class Demo
-{
+public class Demo {
 
 
-    public static void main(String[] args)
-    {
+    public static void main(String[] args) {
 
         YDisplay disp;
         int[] colors = {0xFFFFFF, 0x000000, 0xFF0000, 0xFFFF00};
 
         // API init
         try {
-            // setup the API to use local VirtualHub
+            // Access local USB devices through VirtualHub, which must be running on this machine.
+            // If a password is set in VirtualHub, use "username:password@127.0.0.1" instead.
             YAPI.RegisterHub("127.0.0.1");
         } catch (YAPI_Exception ex) {
             System.out.println("Cannot contact VirtualHub on 127.0.0.1 (" + ex.getLocalizedMessage() + ")");

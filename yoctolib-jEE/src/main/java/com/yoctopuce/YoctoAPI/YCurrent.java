@@ -1,6 +1,6 @@
 /*
  *
- *  $Id: YCurrent.java version 2.1.17590 (build 77590) $
+ *  $Id: YCurrent.java version 2.1.17679 (build 77679) $
  *
  *  Implements FindCurrent(), the high-level API for Current functions
  *

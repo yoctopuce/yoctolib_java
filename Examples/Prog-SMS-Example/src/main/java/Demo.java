@@ -23,12 +23,10 @@ import java.io.InputStreamReader;
 
 public class Demo {
 
-    static class EventHandler implements YMessageBox.YSmsCallback
-    {
+    static class EventHandler implements YMessageBox.YSmsCallback {
 
         @Override
-        public void smsCallback(YMessageBox mbox, YSms sms)
-        {
+        public void smsCallback(YMessageBox mbox, YSms sms) {
             System.out.println("- New message dated " + sms.get_timestamp());
             System.out.println("  from " + sms.get_sender());
             System.out.println("  '" + sms.get_textData() + "'");
@@ -40,10 +38,10 @@ public class Demo {
         }
     }
 
-    public static void main(String[] args)
-    {
+    public static void main(String[] args) {
         try {
-            // setup the API to use local VirtualHub
+            // Access local USB devices through VirtualHub, which must be running on this machine.
+            // If a password is set in VirtualHub, use "username:password@127.0.0.1" instead.
             YAPI.RegisterHub("127.0.0.1");
         } catch (YAPI_Exception ex) {
             System.out.println("Cannot contact VirtualHub on 127.0.0.1 (" + ex.getLocalizedMessage() + ")");

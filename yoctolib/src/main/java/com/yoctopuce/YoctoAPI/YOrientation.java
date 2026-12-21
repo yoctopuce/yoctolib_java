@@ -1,6 +1,6 @@
 /*
  *
- *  $Id: YOrientation.java version 2.1.17590 (build 77590) $
+ *  $Id: YOrientation.java version 2.1.17679 (build 77679) $
  *
  *  Implements FindOrientation(), the high-level API for Orientation functions
  *

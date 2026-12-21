@@ -5,17 +5,14 @@ import java.util.ArrayList;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
-public class Demo
-{
+public class Demo {
 
-    static class EventHandler implements YAPI.HubDiscoveryCallback
-    {
+    static class EventHandler implements YAPI.HubDiscoveryCallback {
 
         private ArrayList<String> KnownHubs = new ArrayList<String>();
 
         @Override
-        public void yHubDiscoveryCallback(String serial, String url)
-        {
+        public void yHubDiscoveryCallback(String serial, String url) {
             try {
                 // The call-back can be called several times for the same hub
                 // (the discovery technique is based on a periodic broadcast)
@@ -54,8 +51,7 @@ public class Demo
         }
     }
 
-    public static void main(String[] args)
-    {
+    public static void main(String[] args) {
         EventHandler handlers = new EventHandler();
 
         System.out.println("Waiting for hubs to signal themselves...");
@@ -63,11 +59,9 @@ public class Demo
         // register the callback: HubDiscovered will be
         // invoked each time a hub signals its presence
         YAPI.RegisterHubDiscoveryCallback(handlers);
-        YAPI.RegisterLogFunction(new YAPI.LogCallback()
-        {
+        YAPI.RegisterLogFunction(new YAPI.LogCallback() {
             @Override
-            public void yLog(String line)
-            {
+            public void yLog(String line) {
                 //System.out.print("LOG:" + line);
             }
         });

@@ -27,27 +27,23 @@ import org.xml.sax.SAXException;
  *
  * @author seb
  */
-public class RSSReader
-{
-  
+public class RSSReader {
+
 
     private static RSSReader instance = null;
     private final SimpleDateFormat sdf = new SimpleDateFormat("EEE, dd MMM yyyy HH:mm:ss zzz", Locale.ENGLISH);
 
-    private RSSReader()
-    {
+    private RSSReader() {
     }
 
-    public static RSSReader getInstance()
-    {
+    public static RSSReader getInstance() {
         if (instance == null) {
             instance = new RSSReader();
         }
         return instance;
     }
 
-    public ArrayList<RSSItem> getFeedItems(String feed)
-    {
+    public ArrayList<RSSItem> getFeedItems(String feed) {
         ArrayList<RSSItem> allItems= new ArrayList<RSSItem>();
         try {
             DocumentBuilder builder = DocumentBuilderFactory.newInstance().newDocumentBuilder();
@@ -56,7 +52,7 @@ public class RSSReader
             NodeList channel = doc.getElementsByTagName("channel");
             int l= channel.getLength();
             Element el = (Element) channel.item(0);
-            String feedname = getElementValue(el, "title");            
+            String feedname = getElementValue(el, "title");
             NodeList nodes = doc.getElementsByTagName("item");
             for (int i = 0; i < nodes.getLength(); i++) {
                 Element element = (Element) nodes.item(i);
@@ -70,18 +66,17 @@ public class RSSReader
         } catch (SAXException ex) {
             ex.printStackTrace();
         }
-        return allItems;               
+        return allItems;
     }
-     
-    
-      
-    RSSItem parseItem(String feedname, Element element)
-    {
+
+
+
+    RSSItem parseItem(String feedname, Element element) {
         String feed = feedname;
         String title = getElementValue(element, "title");
         String link = getElementValue(element, "link");
         String datestr=getElementValue(element, "pubDate");
-        Date date;        
+        Date date;
         try {
             date = sdf.parse(datestr);
         } catch (ParseException ex) {
@@ -90,10 +85,9 @@ public class RSSReader
         String description = getElementValue(element, "description");
         return new RSSItem(feedname, title, link, date, description);
     }
-    
-    
-    private static String getCharacterDataFromElement(Element e)
-    {
+
+
+    private static String getCharacterDataFromElement(Element e) {
         try {
             Node child = e.getFirstChild();
             if (child instanceof CharacterData) {
@@ -104,14 +98,12 @@ public class RSSReader
         return "";
     }
 
-    private static String getElementValue(Element parent, String label)
-    {
+    private static String getElementValue(Element parent, String label) {
         return getCharacterDataFromElement((Element) parent.getElementsByTagName(label).item(0));
     }
 
-    
-    public ArrayList<RSSItem> getAllItems()
-    {
+
+    public ArrayList<RSSItem> getAllItems() {
         return getFeedItems("http://www.yoctopuce.com/EN/rss.xml");
     }
 }

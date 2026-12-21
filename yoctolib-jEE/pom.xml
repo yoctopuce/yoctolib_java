@@ -7,7 +7,7 @@
     <artifactId>yoctolib-jee</artifactId>
     <packaging>jar</packaging>
     <name>Yoctopuce Java EE API</name>
-    <version>2.1.17590-SNAPSHOT</version>
+    <version>2.1.17679-SNAPSHOT</version>
     <description>Official Yoctopuce Library for Java EE</description>
     <url>http://www.yoctopuce.com</url>
 
@@ -26,7 +26,7 @@
     <scm>
         <connection>scm:git:git@github.com:yoctopuce/yoctolib_java.git</connection>
         <developerConnection>scm:git:git@github.com:yoctopuce/yoctolib_java.git</developerConnection>
-        <url>git@github.com:yoctopuce/yoctolib_java.git</url>
+        <url>https://github.com/yoctopuce/yoctolib_java</url>
     </scm>
     <developers>
         <developer>
@@ -46,16 +46,6 @@
             <version>1.0</version>
         </dependency>
     </dependencies>
-    <distributionManagement>
-        <snapshotRepository>
-            <id>ossrh</id>
-            <url>https://oss.sonatype.org/content/repositories/snapshots</url>
-        </snapshotRepository>
-        <repository>
-            <id>ossrh</id>
-            <url>https://oss.sonatype.org/service/local/staging/deploy/maven2/</url>
-        </repository>
-    </distributionManagement>
 
     <build>
         <plugins>
@@ -64,8 +54,8 @@
                 <artifactId>maven-compiler-plugin</artifactId>
                 <version>3.6.0</version>
                 <configuration>
-                    <source>1.7</source>
-                    <target>1.7</target>
+                    <source>1.8</source>
+                    <target>1.8</target>
                 </configuration>
             </plugin>
         </plugins>

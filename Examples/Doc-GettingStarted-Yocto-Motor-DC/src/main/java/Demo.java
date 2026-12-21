@@ -1,6 +1,6 @@
 /*
  *
- *  $Id: Demo.java 58172 2023-11-30 17:10:23Z martinm $
+ *  $Id: Demo.java 77660 2026-12-18 10:49:35Z seb $
  *
  *  An example that shows how to use a  Yocto-Motor-DC
  *
@@ -18,7 +18,8 @@ public class Demo {
 
     public static void main(String[] args)   {
         try {
-            // setup the API to use local VirtualHub
+            // Access local USB devices through VirtualHub, which must be running on this machine.
+            // If a password is set in VirtualHub, use "username:password@127.0.0.1" instead.
             YAPI.RegisterHub("127.0.0.1");
         } catch (YAPI_Exception ex) {
             System.out.println("Cannot contact VirtualHub on 127.0.0.1 (" + ex.getLocalizedMessage() + ")");
@@ -62,9 +63,9 @@ public class Demo {
                 for (int i = 0 ; i < 60; i++) {
                     // display motor status
                     System.out.println("Status=" + motor.get_advertisedValue() +
-                            "  Voltage=" + voltage.get_currentValue() + voltage.get_unit() +
-                            "  Current=" + current.get_currentValue()  + current.get_unit()+
-                            "  Temp=" + temperature.get_currentValue() + temperature.get_unit());
+                                       "  Voltage=" + voltage.get_currentValue() + voltage.get_unit() +
+                                       "  Current=" + current.get_currentValue()  + current.get_unit()+
+                                       "  Temp=" + temperature.get_currentValue() + temperature.get_unit());
                     YAPI.Sleep(1000); // wait for one second
                 }
             } catch (YAPI_Exception e) {
@@ -75,8 +76,7 @@ public class Demo {
         YAPI.FreeAPI();
     }
 
-    private static void usage()
-    {
+    private static void usage() {
         System.err.println("Usage:");
         System.err.println("  demo <serial_number> power");
         System.err.println("  demo <logical_name> power");

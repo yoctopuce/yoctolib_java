@@ -1,6 +1,6 @@
 /*
  *
- *  $Id: YCounter.java version 2.1.17590 (build 77590) $
+ *  $Id: YCounter.java version 2.1.17679 (build 77679) $
  *
  *  Implements FindCounter(), the high-level API for Counter functions
  *

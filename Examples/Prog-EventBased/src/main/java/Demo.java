@@ -4,16 +4,13 @@ import com.yoctopuce.YoctoAPI.*;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
-public class Demo
-{
+public class Demo {
 
     static class EventHandler implements YAPI.DeviceArrivalCallback, YAPI.DeviceRemovalCallback,
-            YAnButton.UpdateCallback, YSensor.UpdateCallback, YSensor.TimedReportCallback, YModule.ConfigChangeCallback, YModule.BeaconCallback, YAPI.LogCallback
-    {
+        YAnButton.UpdateCallback, YSensor.UpdateCallback, YSensor.TimedReportCallback, YModule.ConfigChangeCallback, YModule.BeaconCallback, YAPI.LogCallback {
 
         @Override
-        public void yNewValue(YAnButton fct, String value)
-        {
+        public void yNewValue(YAnButton fct, String value) {
             try {
                 System.out.println(fct.get_hardwareId() + ": " + value + " (new value)");
             } catch (YAPI_Exception ex) {
@@ -22,8 +19,7 @@ public class Demo
         }
 
         @Override
-        public void yNewValue(YSensor fct, String value)
-        {
+        public void yNewValue(YSensor fct, String value) {
             try {
                 System.out.println(fct.get_hardwareId() + ": " + value + " " + fct.get_userData() + " (new value)");
             } catch (YAPI_Exception ex) {
@@ -32,8 +28,7 @@ public class Demo
         }
 
         @Override
-        public void timedReportCallback(YSensor fct, YMeasure measure)
-        {
+        public void timedReportCallback(YSensor fct, YMeasure measure) {
             try {
                 System.out.println(fct.get_hardwareId() + ": " + measure.get_averageValue() + " " + fct.get_userData() + " (timed report)");
             } catch (YAPI_Exception ex) {
@@ -42,8 +37,7 @@ public class Demo
         }
 
         @Override
-        public void yDeviceArrival(YModule module)
-        {
+        public void yDeviceArrival(YModule module) {
             try {
                 String serial = module.get_serialNumber();
                 System.out.println("Device arrival : " + serial);
@@ -84,39 +78,35 @@ public class Demo
         }
 
         @Override
-        public void yDeviceRemoval(YModule module)
-        {
+        public void yDeviceRemoval(YModule module) {
             System.out.println("Device removal : " + module);
         }
 
         @Override
-        public void configChangeCallback(YModule module)
-        {
+        public void configChangeCallback(YModule module) {
             System.out.println("Configuration changed for  " + module);
         }
 
         @Override
-        public void beaconCallback(YModule module, int beacon)
-        {
+        public void beaconCallback(YModule module, int beacon) {
             System.out.println(String.format("Beacon changed to %d : %s", beacon, module));
         }
 
         @Override
-        public void yLog(String line)
-        {
+        public void yLog(String line) {
             System.out.println("Log : " + line.trim());
         }
     }
 
-    public static void main(String[] args)
-    {
+    public static void main(String[] args) {
         try {
 
             EventHandler handlers = new EventHandler();
             YAPI.RegisterLogFunction(handlers);
 
             try {
-                // setup the API to use local VirtualHub
+                // Access local USB devices through VirtualHub, which must be running on this machine.
+                // If a password is set in VirtualHub, use "username:password@127.0.0.1" instead.
                 YAPI.RegisterHub("127.0.0.1");
             } catch (YAPI_Exception ex) {
                 System.out.println("Cannot contact VirtualHub on 127.0.0.1 (" + ex.getLocalizedMessage() + ")");

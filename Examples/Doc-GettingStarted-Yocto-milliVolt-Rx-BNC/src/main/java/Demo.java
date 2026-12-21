@@ -1,6 +1,6 @@
 /*
  *
- *  $Id: Demo.java 60035 2024-03-20 09:56:43Z seb $
+ *  $Id: Demo.java 77660 2026-12-18 10:49:35Z seb $
  *
  *  An example that shows how to use a  Yocto-milliVolt-Rx-BNC
  *
@@ -18,7 +18,8 @@ public class Demo {
 
     public static void main(String[] args) {
         try {
-            // setup the API to use local VirtualHub
+            // Access local USB devices through VirtualHub, which must be running on this machine.
+            // If a password is set in VirtualHub, use "username:password@127.0.0.1" instead.
             YAPI.RegisterHub("127.0.0.1");
         } catch (YAPI_Exception ex) {
             System.out.println("Cannot contact VirtualHub on 127.0.0.1 (" + ex.getLocalizedMessage() + ")");
@@ -39,14 +40,14 @@ public class Demo {
 
         try {
             YGenericSensor s1 = YGenericSensor.FindGenericSensor(sensor.get_module().get_serialNumber() + ".genericSensor1");
-            
-            while (s1.isOnline() ) {   
+
+            while (s1.isOnline() ) {
                 double value =s1.get_currentValue();
-                System.out.println("Voltage :" + s1.get_currentValue() + " " + s1.get_unit());		
+                System.out.println("Voltage :" + s1.get_currentValue() + " " + s1.get_unit());
                 System.out.println("  (press Ctrl-C to exit)");
                 YAPI.Sleep(1000);
             }
-    
+
         } catch (YAPI_Exception ex) {
             System.out.println("Module " + sensor.describe() + " disconnected (check identification and USB cable)");
         }

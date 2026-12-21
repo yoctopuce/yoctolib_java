@@ -1,6 +1,6 @@
 /*
  *
- *  $Id: Demo.java 65287 2025-03-24 13:18:15Z seb $
+ *  $Id: Demo.java 77660 2026-12-18 10:49:35Z seb $
  *
  *  An example that shows how to use a  Yocto-Spectral
  *
@@ -14,7 +14,7 @@
 
 /*
  *
- *  $Id: Demo.java 65287 2025-03-24 13:18:15Z seb $
+ *  $Id: Demo.java 77660 2026-12-18 10:49:35Z seb $
  *
  *  An example that shows how to use a  Yocto-Spectral
  *
@@ -30,13 +30,12 @@ import com.yoctopuce.YoctoAPI.*;
 
 import java.util.ArrayList;
 
-public class Demo
-{
+public class Demo {
 
-    public static void main(String[] args)
-    {
+    public static void main(String[] args) {
         try {
-            // setup the API to use local VirtualHub
+            // Access local USB devices through VirtualHub, which must be running on this machine.
+            // If a password is set in VirtualHub, use "username:password@127.0.0.1" instead.
             YAPI.RegisterHub("127.0.0.1");
         } catch (YAPI_Exception ex) {
             System.out.println("Cannot contact VirtualHub on 127.0.0.1 (" + ex.getLocalizedMessage() + ")");

@@ -1,6 +1,6 @@
 /*
  *
- *  $Id: Demo.java 60035 2024-03-20 09:56:43Z seb $
+ *  $Id: Demo.java 77660 2026-12-18 10:49:35Z seb $
  *
  *  An example that shows how to use a  Yocto-Maxi-IO
  *
@@ -18,7 +18,8 @@ public class Demo {
 
     public static void main(String[] args) {
         try {
-            // setup the API to use local VirtualHub
+            // Access local USB devices through VirtualHub, which must be running on this machine.
+            // If a password is set in VirtualHub, use "username:password@127.0.0.1" instead.
             YAPI.RegisterHub("127.0.0.1");
         } catch (YAPI_Exception ex) {
             System.out.println("Cannot contact VirtualHub on 127.0.0.1 (" + ex.getLocalizedMessage() + ")");
@@ -52,10 +53,10 @@ public class Demo {
                 outputdata = (outputdata + 1) % 16; // cycle ouput 0..15
                 io.set_portState(outputdata); // We could have used set_bitState as well
                 YAPI.Sleep(1000);
-                int inputdata = io.get_portState(); // read port values                
+                int inputdata = io.get_portState(); // read port values
                 String line = "";  // display port value value as binary
                 for (int i = 0; i < 8; i++) {
-                    
+
                     if ((inputdata & (128 >> i)) > 0) {
                         line = line + '1';
                     } else {

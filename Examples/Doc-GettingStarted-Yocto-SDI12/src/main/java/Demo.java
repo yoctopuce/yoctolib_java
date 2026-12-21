@@ -1,6 +1,6 @@
 /*
  *
- *  $Id: Demo.java 60035 2024-03-20 09:56:43Z seb $
+ *  $Id: Demo.java 77660 2026-12-18 10:49:35Z seb $
  *
  *  An example that shows how to use a  Yocto-SDI12
  *
@@ -16,13 +16,12 @@ import com.yoctopuce.YoctoAPI.*;
 
 import java.util.ArrayList;
 
-public class Demo
-{
+public class Demo {
 
-    public static void main(String[] args)
-    {
+    public static void main(String[] args) {
         try {
-            // setup the API to use local VirtualHub
+            // Access local USB devices through VirtualHub, which must be running on this machine.
+            // If a password is set in VirtualHub, use "username:password@127.0.0.1" instead.
             YAPI.RegisterHub("127.0.0.1");
         } catch (YAPI_Exception ex) {
             System.out.println("Cannot contact VirtualHub on 127.0.0.1 (" + ex.getLocalizedMessage() + ")");
@@ -48,14 +47,11 @@ public class Demo
 
             ArrayList<Double> valSensor = sdi12Port.readSensor(singleSensor.get_sensorAddress(),"M",5000);
 
-            for (int i = 0; i < valSensor.size(); i = i+1)
-            {
-                if (singleSensor.get_measureCount() > 1)
-                {
+            for (int i = 0; i < valSensor.size(); i = i+1) {
+                if (singleSensor.get_measureCount() > 1) {
                     System.out.println(String.format("%s : %-6.2f %-10s (%s)",
-                            singleSensor.get_measureSymbol(i), valSensor.get(i), singleSensor.get_measureUnit(i), singleSensor.get_measureDescription(i)));
-                }
-                else {
+                                                     singleSensor.get_measureSymbol(i), valSensor.get(i), singleSensor.get_measureUnit(i), singleSensor.get_measureDescription(i)));
+                } else {
                     System.out.print(valSensor.get(i));
                 }
 

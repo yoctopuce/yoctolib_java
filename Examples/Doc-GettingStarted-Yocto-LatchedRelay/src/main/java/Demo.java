@@ -1,6 +1,6 @@
 /*
  *
- *  $Id: Demo.java 58172 2023-11-30 17:10:23Z martinm $
+ *  $Id: Demo.java 77660 2026-12-18 10:49:35Z seb $
  *
  *  An example that shows how to use a  Yocto-LatchedRelay
  *
@@ -18,7 +18,8 @@ public class Demo {
 
     public static void main(String[] args)   {
         try {
-            // setup the API to use local VirtualHub
+            // Access local USB devices through VirtualHub, which must be running on this machine.
+            // If a password is set in VirtualHub, use "username:password@127.0.0.1" instead.
             YAPI.RegisterHub("127.0.0.1");
         } catch (YAPI_Exception ex) {
             System.out.println("Cannot contact VirtualHub on 127.0.0.1 (" + ex.getLocalizedMessage() + ")");
@@ -47,6 +48,6 @@ public class Demo {
         } catch (YAPI_Exception ex) {
             System.out.println("Module "+relay.describe()+" not connected (check identification and USB cable)");
         }
-        YAPI.FreeAPI();   
+        YAPI.FreeAPI();
     }
 }

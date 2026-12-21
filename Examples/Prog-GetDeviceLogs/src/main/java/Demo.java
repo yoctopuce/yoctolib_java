@@ -13,7 +13,7 @@ public class Demo {
             try {
                 String serial = module.get_serialNumber();
                 System.out.println("Device arrival : " + serial);
-                module.registerLogCallback(this); 
+                module.registerLogCallback(this);
             } catch (YAPI_Exception ex) {
                 System.out.println("Device access error : " + ex.getLocalizedMessage());
             }
@@ -21,8 +21,7 @@ public class Demo {
 
 
         @Override
-        public void logCallback(YModule module, String logline)
-        {
+        public void logCallback(YModule module, String logline) {
             try {
                 String serial = module.get_serialNumber();
                 System.out.println(serial + " : " + logline);
@@ -32,8 +31,7 @@ public class Demo {
         }
 
         @Override
-        public void yLog(String line)
-        {
+        public void yLog(String line) {
             System.out.print("YAPI : " + line);
         }
 
@@ -42,7 +40,8 @@ public class Demo {
     public static void main(String[] args) {
         try {
             try {
-                // setup the API to use local VirtualHub
+                // Access local USB devices through VirtualHub, which must be running on this machine.
+                // If a password is set in VirtualHub, use "username:password@127.0.0.1" instead.
                 YAPI.RegisterHub("127.0.0.1");
             } catch (YAPI_Exception ex) {
                 System.out.println("Cannot contact VirtualHub on 127.0.0.1 (" + ex.getLocalizedMessage() + ")");

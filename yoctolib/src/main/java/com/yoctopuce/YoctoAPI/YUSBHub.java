@@ -1,5 +1,5 @@
 /*********************************************************************
- * $Id: YUSBHub.java version 2.1.17590 (build 77590) $
+ * $Id: YUSBHub.java version 2.1.17679 (build 77679) $
  *
  * YUSBHub stub (native usb is only supported in Android)
  *

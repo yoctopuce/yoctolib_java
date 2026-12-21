@@ -8,7 +8,7 @@ public class Demo {
 
     static class EventHandler implements YAPI.DeviceArrivalCallback {
 
-       // called each time a new device (networked or not) is detected
+        // called each time a new device (networked or not) is detected
         @Override
         public void yDeviceArrival(YModule dev) {
             try {
@@ -24,7 +24,7 @@ public class Demo {
                             System.out.println("hub found : " + dev.get_friendlyName());
                             isAHub = true;
                         }
-                            // The port logical name is always the serial#
+                        // The port logical name is always the serial#
                         // of the connected device
                         String deviceid = dev.functionName(i);
                         System.out.println(" " + fctHwdName + " : " + deviceid);

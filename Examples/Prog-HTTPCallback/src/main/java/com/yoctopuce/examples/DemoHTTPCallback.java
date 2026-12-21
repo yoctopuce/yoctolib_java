@@ -18,8 +18,7 @@ import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 
 @WebServlet(name = "DemoHTTPCallback", urlPatterns = {"/"})
-public class DemoHTTPCallback extends HttpServlet
-{
+public class DemoHTTPCallback extends HttpServlet {
 
     //nb millisecond for the transition
     private static final int TRANSITION_DURATION = 500;
@@ -29,8 +28,7 @@ public class DemoHTTPCallback extends HttpServlet
     private static final SimpleDateFormat ft = new SimpleDateFormat("d MMM");
 
     @Override
-    public void init() throws ServletException
-    {
+    public void init() throws ServletException {
         System.out.println("Setup Yoctopuce API to use thread specific cache");
         try {
             YAPI.SetThreadSpecificMode();
@@ -50,13 +48,12 @@ public class DemoHTTPCallback extends HttpServlet
      */
     @Override
     protected void doPost(HttpServletRequest request, HttpServletResponse response)
-            throws ServletException, IOException
-    {
+    throws ServletException, IOException {
         try {
             // Setup the Yoctopuce API in HTTP Callback
             YAPI.RegisterHub("callback",
-                    request.getInputStream(),
-                    response.getOutputStream());
+                             request.getInputStream(),
+                             response.getOutputStream());
             doRSSReader();
         } catch (YAPI_Exception ex) {
             System.out.println("Yoctopuce API error:" + ex.getMessage());
@@ -66,8 +63,7 @@ public class DemoHTTPCallback extends HttpServlet
     }
 
     @Override
-    protected void doGet(HttpServletRequest httpServletRequest, HttpServletResponse httpServletResponse) throws ServletException, IOException
-    {
+    protected void doGet(HttpServletRequest httpServletRequest, HttpServletResponse httpServletResponse) throws ServletException, IOException {
         httpServletResponse.setContentType("text/html");
         httpServletResponse.setCharacterEncoding("UTF-8");
         PrintWriter out = httpServletResponse.getWriter();
@@ -83,8 +79,7 @@ public class DemoHTTPCallback extends HttpServlet
         out.println("</html>");
     }
 
-    private void doRSSReader() throws YAPI_Exception
-    {
+    private void doRSSReader() throws YAPI_Exception {
 
         ArrayList<RSSItem> rssItems = RSSReader.getInstance().getAllItems();
         // create an array with all connected display
@@ -111,7 +106,7 @@ public class DemoHTTPCallback extends HttpServlet
             display.playSequence("rss");
             display.saveSequence("rss");
             display.playSequence("rss");
-            // stop the beacon 
+            // stop the beacon
             module.set_luminosity(0);
             module.set_beacon(YModule.BEACON_OFF);
             // look if we get another display connected
@@ -126,13 +121,11 @@ public class DemoHTTPCallback extends HttpServlet
      * @return a String containing servlet description
      */
     @Override
-    public String getServletInfo()
-    {
+    public String getServletInfo() {
         return "Short description";
     }// </editor-fold>
 
-    private void OutputMaxiDisplay(YDisplay display, RSSItem item) throws YAPI_Exception
-    {
+    private void OutputMaxiDisplay(YDisplay display, RSSItem item) throws YAPI_Exception {
         int w = display.get_displayWidth();
         int h = display.get_displayHeight();
         //clear background layer
@@ -161,8 +154,7 @@ public class DemoHTTPCallback extends HttpServlet
         display.pauseSequence(TRANSITION_DURATION + DISPLAY_DURATION);
     }
 
-    private void OutputMiniDisplay(YDisplay display, RSSItem item) throws YAPI_Exception
-    {
+    private void OutputMiniDisplay(YDisplay display, RSSItem item) throws YAPI_Exception {
         int w = display.get_displayWidth();
         int h = display.get_displayHeight();
         //clear background layer

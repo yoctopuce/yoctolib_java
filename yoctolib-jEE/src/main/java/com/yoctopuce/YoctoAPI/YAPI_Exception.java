@@ -1,6 +1,6 @@
 /*********************************************************************
  *
- * $Id: YAPI_Exception.java version 2.1.17590 (build 77590) $
+ * $Id: YAPI_Exception.java version 2.1.17679 (build 77679) $
  *
  * Class used to report exceptions within Yocto-API
  *

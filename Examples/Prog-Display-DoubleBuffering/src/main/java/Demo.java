@@ -4,8 +4,7 @@ import com.yoctopuce.YoctoAPI.*;
 public class Demo {
 
     // this is the recusive function to draw 1/3nd of the Von Koch flake
-    static void recursiveLine(YDisplayLayer layer, double x0, double y0, double x1, double y1, int deep) throws YAPI_Exception
-    {
+    static void recursiveLine(YDisplayLayer layer, double x0, double y0, double x1, double y1, int deep) throws YAPI_Exception {
         double dx, dy, mx, my;
         if (deep <= 0) {
             layer.moveTo((int) (x0 + 0.5), (int) (y0 + 0.5));
@@ -22,10 +21,10 @@ public class Demo {
         }
     }
 
-    public static void main(String[] args)
-    {
+    public static void main(String[] args) {
         try {
-            // setup the API to use local VirtualHub
+            // Access local USB devices through VirtualHub, which must be running on this machine.
+            // If a password is set in VirtualHub, use "username:password@127.0.0.1" instead.
             YAPI.RegisterHub("127.0.0.1");
         } catch (YAPI_Exception ex) {
             System.out.println("Cannot contact VirtualHub on 127.0.0.1 (" + ex.getLocalizedMessage() + ")");
@@ -45,7 +44,7 @@ public class Demo {
             disp = YDisplay.FindDisplay(args[0] + ".display");
         }
         try {
-            
+
             // display clean up
             disp.resetAll();
             l1 = disp.get_displayLayer(1);
@@ -61,9 +60,9 @@ public class Demo {
                 l1.clear();
                 for (int i = 0; i < 3; i++) {
                     recursiveLine(l1, centerX + radius * Math.cos(a + i * 2.094),
-                            centerY + radius * Math.sin(a + i * 2.094),
-                            centerX + radius * Math.cos(a + (i + 1) * 2.094),
-                            centerY + radius * Math.sin(a + (i + 1) * 2.094), 2);
+                                  centerY + radius * Math.sin(a + i * 2.094),
+                                  centerX + radius * Math.cos(a + (i + 1) * 2.094),
+                                  centerY + radius * Math.sin(a + (i + 1) * 2.094), 2);
                 }
                 // then we swap contents with the visible layer
                 disp.swapLayerContent(1, 2);

@@ -1,6 +1,6 @@
 /*
  *
- *  $Id: Demo.java 60035 2024-03-20 09:56:43Z seb $
+ *  $Id: Demo.java 77660 2026-12-18 10:49:35Z seb $
  *
  *  An example that shows how to use a  Yocto-Knob
  *
@@ -16,10 +16,10 @@ import com.yoctopuce.YoctoAPI.*;
 
 public class Demo {
 
-    public static void main(String[] args)
-    {
+    public static void main(String[] args) {
         try {
-            // setup the API to use local VirtualHub
+            // Access local USB devices through VirtualHub, which must be running on this machine.
+            // If a password is set in VirtualHub, use "username:password@127.0.0.1" instead.
             YAPI.RegisterHub("127.0.0.1");
         } catch (YAPI_Exception ex) {
             System.out.println("Cannot contact VirtualHub on 127.0.0.1 (" + ex.getLocalizedMessage() + ")");
@@ -61,7 +61,7 @@ public class Demo {
                 System.out.println("- analog value:  " + input5.get_calibratedValue());
                 System.out.println("(press both buttons simultaneously to exit)");
                 if (input1.get_isPressed() == YAnButton.ISPRESSED_TRUE &&
-                    input5.get_isPressed() == YAnButton.ISPRESSED_TRUE)
+                        input5.get_isPressed() == YAnButton.ISPRESSED_TRUE)
                     break;
                 YAPI.Sleep(1000);
             } catch (YAPI_Exception ex) {

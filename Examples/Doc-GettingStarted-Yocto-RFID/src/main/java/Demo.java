@@ -1,6 +1,6 @@
 /*
  *
- *  $Id: Demo.java 72955 2026-04-24 08:26:36Z seb $
+ *  $Id: Demo.java 77660 2026-12-18 10:49:35Z seb $
  *
  *  An example that shows how to use a  Yocto-RFID
  *
@@ -20,7 +20,8 @@ public class Demo {
 
     public static void main(String[] args) {
         try {
-            // setup the API to use local VirtualHub
+            // Access local USB devices through VirtualHub, which must be running on this machine.
+            // If a password is set in VirtualHub, use "username:password@127.0.0.1" instead.
             YAPI.RegisterHub("127.0.0.1");
         } catch (YAPI_Exception ex) {
             System.out.println("Cannot contact VirtualHub on 127.0.0.1 (" + ex.getLocalizedMessage() + ")");
@@ -51,12 +52,12 @@ public class Demo {
             buzzer.set_volume(75);
             System.out.println("Place a RFID tag near the antenna");
             ArrayList<String> tagList;
-            do
-            { YAPI.Sleep(250);
-              tagList = reader.get_tagIdList();
-                
+            do {
+                YAPI.Sleep(250);
+                tagList = reader.get_tagIdList();
+
             } while (tagList.size() <=0);
-                     
+
             String tagId      = tagList.get(0);
             YRfidStatus opStatus   =  new  YRfidStatus();
             YRfidOptions options    = new YRfidOptions();
@@ -66,24 +67,23 @@ public class Demo {
             System.out.println("Tag ID          = "+taginfo.get_tagId());
             System.out.println("Tag Memory size = "+Integer.toString(taginfo.get_tagMemorySize())+" bytes");
             System.out.println("Tag Block  size = "+Integer.toString(taginfo.get_tagBlockSize())+" bytes");
-            
+
             String data = reader.tagReadHex(tagId, firstBlock, 3*blocksize, options, opStatus);
-            if (opStatus.get_errorCode()==YRfidStatus.SUCCESS)
-             { System.out.println ("First 3 blocks  = "+data);
-               leds.set_rgbColor(0,1,0x00FF00);
-               buzzer.pulse(1000,100);
-             }
-            else
-            { System.out.println("Cannot read tag contents ("+opStatus.get_errorMessage()+")");
-              leds.set_rgbColor(0, 1, 0xFF0000);
-            }  
-            leds.rgb_move(0, 1, 0x000000, 200); 
-                                   
+            if (opStatus.get_errorCode()==YRfidStatus.SUCCESS) {
+                System.out.println ("First 3 blocks  = "+data);
+                leds.set_rgbColor(0,1,0x00FF00);
+                buzzer.pulse(1000,100);
+            } else {
+                System.out.println("Cannot read tag contents ("+opStatus.get_errorMessage()+")");
+                leds.set_rgbColor(0, 1, 0xFF0000);
+            }
+            leds.rgb_move(0, 1, 0x000000, 200);
+
         } catch (YAPI_Exception ex) {
             System.out.println("Module not connected (check identification and USB cable)");
         }
         YAPI.FreeAPI();
     }
 
-   
+
 }

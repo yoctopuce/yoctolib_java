@@ -15,7 +15,7 @@ public class Demo {
         dataset.loadMore();
         YMeasure summary = dataset.get_summary();
         String line = String.format("from %s to %s : min=%.3f%s avg=%.3f%s  max=%.3f%s",
-                ft.format(summary.get_startTimeUTC_asDate()),ft.format(summary.get_endTimeUTC_asDate()),summary.get_minValue(),sensor.get_unit(),summary.get_averageValue(),sensor.get_unit(), summary.get_maxValue(),sensor.get_unit());
+                                    ft.format(summary.get_startTimeUTC_asDate()),ft.format(summary.get_endTimeUTC_asDate()),summary.get_minValue(),sensor.get_unit(),summary.get_averageValue(),sensor.get_unit(), summary.get_maxValue(),sensor.get_unit());
         System.out.println(line);
         System.out.print("loading details :   0%");
         int progress=0;
@@ -27,16 +27,16 @@ public class Demo {
         ArrayList<YMeasure> details = dataset.get_measures();
         for(YMeasure m :details) {
             System.out.println(String.format("from %s to %s : min=%.3f%s avg=%.3f%s  max=%.3f%s",
-                    ft.format(m.get_startTimeUTC_asDate()),ft.format(m.get_endTimeUTC_asDate()),m.get_minValue(),sensor.get_unit(),m.get_averageValue(),sensor.get_unit(), m.get_maxValue(),sensor.get_unit()));
+                                             ft.format(m.get_startTimeUTC_asDate()),ft.format(m.get_endTimeUTC_asDate()),m.get_minValue(),sensor.get_unit(),m.get_averageValue(),sensor.get_unit(), m.get_maxValue(),sensor.get_unit()));
         }
     }
 
 
-    public static void main(String[] args)
-    {
+    public static void main(String[] args) {
         try {
             try {
-                // setup the API to use local VirtualHub
+                // Access local USB devices through VirtualHub, which must be running on this machine.
+                // If a password is set in VirtualHub, use "username:password@127.0.0.1" instead.
                 YAPI.RegisterHub("127.0.0.1");
             } catch (YAPI_Exception ex) {
                 System.out.println("Cannot contact VirtualHub on 127.0.0.1 (" + ex.getLocalizedMessage() + ")");

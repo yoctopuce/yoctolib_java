@@ -1,6 +1,6 @@
 /*
  *
- *  $Id: YSegmentedDisplay.java version 2.1.17590 (build 77590) $
+ *  $Id: YSegmentedDisplay.java version 2.1.17679 (build 77679) $
  *
  *  Implements FindSegmentedDisplay(), the high-level API for SegmentedDisplay functions
  *

@@ -1,6 +1,6 @@
 /*
  *
- *  $Id: YColorSensor.java version 2.1.17590 (build 77590) $
+ *  $Id: YColorSensor.java version 2.1.17679 (build 77679) $
  *
  *  Implements FindColorSensor(), the high-level API for ColorSensor functions
  *

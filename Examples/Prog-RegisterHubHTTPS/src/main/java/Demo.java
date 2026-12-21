@@ -6,11 +6,9 @@ import java.io.*;
 import java.nio.file.Files;
 import java.nio.file.Paths;
 
-public class Demo
-{
+public class Demo {
 
-    public static void main(String[] args)
-    {
+    public static void main(String[] args) {
         YModule m;
         String errmsg = "";
         String username = "admin";
@@ -67,7 +65,7 @@ public class Demo
                 }
             } else if (line.startsWith("i")) {
                 YAPI.SetNetworkSecurityOptions(YAPI.NO_HOSTNAME_CHECK | YAPI.NO_TRUSTED_CA_CHECK |
-                        YAPI.NO_EXPIRATION_CHECK);
+                                               YAPI.NO_EXPIRATION_CHECK);
             } else {
                 System.exit(1);
             }
@@ -95,8 +93,7 @@ public class Demo
         YAPI.FreeAPI();
     }
 
-    private static void save_cert_to_file(String host, String trustedCert)
-    {
+    private static void save_cert_to_file(String host, String trustedCert) {
         String path = host.replace('/', '_').replace(':', '_') + ".crt";
         File file = new File(path);
         FileWriter f;
@@ -110,8 +107,7 @@ public class Demo
 
     }
 
-    private static String load_cert_from_file(String host)
-    {
+    private static String load_cert_from_file(String host) {
         String path = host.replace('/', '_').replace(':', '_') + ".crt";
         try {
             return new String(Files.readAllBytes(Paths.get(path)));

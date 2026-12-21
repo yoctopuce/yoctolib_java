@@ -8,12 +8,10 @@ import javax.websocket.*;
 import javax.websocket.server.ServerEndpoint;
 
 @ServerEndpoint("/wscallback")
-public class YServerWebsocket
-{
+public class YServerWebsocket {
 
     @OnOpen
-    public void onOpen(Session session)
-    {
+    public void onOpen(Session session) {
         // log onOpen for debug purpose
         System.out.println(session.getId() + " has open a connection");
         // since all connection use the same process create a private context
@@ -26,11 +24,9 @@ public class YServerWebsocket
             e.printStackTrace();
             return;
         }
-        Thread thread = new Thread(new Runnable()
-        {
+        Thread thread = new Thread(new Runnable() {
             @Override
-            public void run()
-            {
+            public void run() {
 
                 try {
 
@@ -56,15 +52,13 @@ public class YServerWebsocket
 
 
     @OnClose
-    public void onClose(Session session, CloseReason closeReason)
-    {
+    public void onClose(Session session, CloseReason closeReason) {
         // log onClose for debug purpose
         System.out.println(session.getId() + " has close a connection");
     }
 
     @OnError
-    public void onError(Session session, Throwable throwable)
-    {
+    public void onError(Session session, Throwable throwable) {
         // log onError for debug purpose
         System.out.println(session.getId() + " error : " + throwable.getMessage());
         throwable.printStackTrace();

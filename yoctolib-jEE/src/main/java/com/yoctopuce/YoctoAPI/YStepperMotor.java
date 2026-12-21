@@ -1,6 +1,6 @@
 /*
  *
- *  $Id: YStepperMotor.java version 2.1.17590 (build 77590) $
+ *  $Id: YStepperMotor.java version 2.1.17679 (build 77679) $
  *
  *  Implements FindStepperMotor(), the high-level API for StepperMotor functions
  *

@@ -1,6 +1,6 @@
 /*
  *
- *  $Id: YPowerSupply.java version 2.1.17590 (build 77590) $
+ *  $Id: YPowerSupply.java version 2.1.17679 (build 77679) $
  *
  *  Implements FindPowerSupply(), the high-level API for PowerSupply functions
  *

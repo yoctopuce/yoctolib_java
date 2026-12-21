@@ -1,6 +1,6 @@
 /*
  *
- *  $Id: YDualPower.java version 2.1.17590 (build 77590) $
+ *  $Id: YDualPower.java version 2.1.17679 (build 77679) $
  *
  *  Implements FindDualPower(), the high-level API for DualPower functions
  *

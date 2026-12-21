@@ -20,18 +20,16 @@ import org.w3c.dom.Node;
  *
  * @author seb
  */
-public class RSSItem
-{
+public class RSSItem {
     private final String _title;
     private final String _link;
     private final Date   _date;
     private final String _description;
     private final String _feed;
-    
-  
 
-    public RSSItem(String feed, String title, String link, Date date, String description)
-    {
+
+
+    public RSSItem(String feed, String title, String link, Date date, String description) {
         _title = title;
         _link = link;
         _date = date;
@@ -39,30 +37,25 @@ public class RSSItem
         _feed = feed;
     }
 
-    public String getTitle()
-    {
+    public String getTitle() {
         return _title;
     }
 
-    public String getLink()
-    {
+    public String getLink() {
         return _link;
     }
 
-    public Date getDate()
-    {
+    public Date getDate() {
         return _date;
     }
 
-    public String getDescription()
-    {
+    public String getDescription() {
         return _description;
     }
-    
-    public String getFeed()
-    {
+
+    public String getFeed() {
         return _feed;
     }
-   
-    
+
+
 }

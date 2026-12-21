@@ -6,11 +6,9 @@ import com.yoctopuce.YoctoAPI.YModule;
 
 import java.util.ArrayList;
 
-public class Demo
-{
+public class Demo {
 
-    static int upgradeSerialList(ArrayList<String> allserials) throws YAPI_Exception
-    {
+    static int upgradeSerialList(ArrayList<String> allserials) throws YAPI_Exception {
         for (String serial : allserials) {
             YModule module = YModule.FindModule(serial);
             String product = module.get_productName();
@@ -50,11 +48,11 @@ public class Demo
     }
 
 
-    public static void main(String[] args)
-    {
+    public static void main(String[] args) {
         try {
             try {
-                // setup the API to use local VirtualHub
+                // Access local USB devices through VirtualHub, which must be running on this machine.
+                // If a password is set in VirtualHub, use "username:password@127.0.0.1" instead.
                 YAPI.RegisterHub("127.0.0.1");
             } catch (YAPI_Exception ex) {
                 System.out.println("Cannot contact VirtualHub on 127.0.0.1 (" + ex.getLocalizedMessage() + ")");
